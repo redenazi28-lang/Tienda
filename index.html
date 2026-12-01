@@ -283,8 +283,7 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 /* ---- hero ---- */
 .hero{padding:34px 20px 26px;border-radius:14px;text-align:center}
 .lgw{width:84px;height:84px}.hero .lgw img{width:84px;height:84px;border-radius:50%}
-.hero h1{font-size:clamp(24px,6.6vw,44px);letter-spacing:.11em;margin:16px 0 0}
-.hero .kick{margin:0 auto;font:700 11px var(--fd);letter-spacing:.3em;text-transform:uppercase;color:var(--b2);opacity:.9}
+.hero h1{font-size:clamp(24px,6.6vw,44px);letter-spacing:.11em;margin:18px 0 0}
 .hero p.hd{font-size:15px;max-width:52ch;margin:12px auto 0;line-height:1.6}
 .hcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .hcta .btn{padding:12px 22px;font-size:14px}
@@ -376,7 +375,6 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 .lt .hero::before{opacity:.3}
 .lt .lgw img{box-shadow:0 0 0 3px #fff,0 0 0 6px color-mix(in srgb,var(--b) 24%,transparent),0 16px 34px -14px #1b3f8c59}
 .lt .hero h1{color:#071634}
-.lt .kick{color:var(--b2);opacity:1}
 .lt .trust{border-top-color:#dde7f8}
 .lt .trust b{color:#0a1b3d}
 /* vitrina */
@@ -575,7 +573,7 @@ function lst(){if(!$('#lst'))return;const q=S.q.toLowerCase().trim(),vis=D.produ
  $('#lst').innerHTML=`${on||!fe.length?'':`<div class="sh"><h2 class="sec">Destacados</h2><span>Deslizá →</span></div><div class="feat">${fe.map(card).join('')}</div>`}<div class="sh"><h2 class="sec">${S.cat?esc(S.cat):'Catálogo'}</h2>${on?'<button class="btn g s" data-a="clr">Limpiar filtros</button>':`<span>${list.length} ${list.length===1?'producto':'productos'}</span>`}</div>${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty"><b>No encontramos nada con esa búsqueda.</b><p class="m">Probá con otra palabra o pedilo por encargo.</p><div class="row" style="justify-content:center"><button class="btn g s" data-a="clr">Limpiar filtros</button><button class="btn wa s" data-a="chat2">Pedir por encargo</button></div></div>`}`;
  $('#srt').onchange=e=>{S.sort=e.target.value;lst()};reveal()}
 function shop(){const dn=D.products.filter(p=>p.down&&!p.hidden);
- $('#app').innerHTML=`${S.owner&&!waNum()?'<div class="card" style="border-color:#f59e0b;margin-bottom:12px">⚠ Falta cargar tu WhatsApp: Administrar → Ajustes → WhatsApp. Sin eso los clientes no pueden escribirte.</div>':''}<section class="hero"><div class="aur" aria-hidden="true"></div><div class="lgw"><img src="${D.logo}" alt=""></div><h1>${esc(D.name)}</h1><p class="kick">Servicios digitales</p><p class="m hd">${esc(D.desc)}</p><div class="hcta"><button class="btn" data-a="srch">Ver catálogo</button>${D.wa?`<button class="btn wa" data-a="chat">${WAI}Consultar por WhatsApp</button>`:''}</div>
+ $('#app').innerHTML=`${S.owner&&!waNum()?'<div class="card" style="border-color:#f59e0b;margin-bottom:12px">⚠ Falta cargar tu WhatsApp: Administrar → Ajustes → WhatsApp. Sin eso los clientes no pueden escribirte.</div>':''}<section class="hero"><div class="aur" aria-hidden="true"></div><div class="lgw"><img src="${D.logo}" alt=""></div><h1>${esc(D.name)}</h1><p class="m hd">${esc(D.desc)}</p><div class="hcta"><button class="btn" data-a="srch">Ver catálogo</button>${D.wa?`<button class="btn wa" data-a="chat">${WAI}Consultar por WhatsApp</button>`:''}</div>
  <div class="trust"><div><span aria-hidden="true">⚡</span><b>Entrega inmediata</b>Apenas confirmamos tu pago</div><div><span aria-hidden="true">💳</span><b>Pagá como quieras</b>Mercado Pago o transferencia</div><div><span aria-hidden="true">🛠️</span><b>Soporte real</b>Ticket y respuesta por WhatsApp</div></div></section>
  ${dn.length?`<div class="alr" role="status"><div>⚠ <b>Aviso de servicio:</b> ${dn.map(p=>esc(p.name)).join(' · ')} ${dn.length>1?'están':'está'} con inconvenientes. Ya estamos trabajando para solucionarlo.</div><button class="btn g s" data-a="sup" data-i="${dn[0].id}">Pedir soporte</button></div>`:''}
  <div class="qa"><button class="pr" data-a="chat"><span>💬</span>Asistente</button>${hasTrial()?'<button data-a="trial"><span>🎁</span>Probar gratis</button>':''}<button data-a="renew"><span>🔄</span>Renovar</button><button data-a="sup"><span>🛠️</span>Soporte</button>${faqs().length?'<button data-a="faq"><span>❓</span>Preguntas</button>':''}</div>
