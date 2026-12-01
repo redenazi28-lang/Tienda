@@ -285,8 +285,6 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 .lgw{width:84px;height:84px}.hero .lgw img{width:84px;height:84px;border-radius:50%}
 .hero h1{font-size:clamp(24px,6.6vw,44px);letter-spacing:.11em;margin:18px 0 0}
 .hero p.hd{font-size:15px;max-width:52ch;margin:12px auto 0;line-height:1.6}
-.hcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.hcta .btn{padding:12px 22px;font-size:14px}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
 .trust div{display:grid;gap:5px;justify-items:center;font-size:11.5px;line-height:1.35;color:var(--m);min-width:0}
 .trust b{display:block;color:var(--t);font:700 12.5px var(--fd);letter-spacing:.02em}
@@ -414,7 +412,7 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 .hero .lgw{width:120px;height:120px}
 .hero .lgw img{width:120px;height:120px}
 .hero h1{font-size:clamp(26px,7vw,50px);margin:20px 0 0}
-.hero p.hd{font-size:15.5px;max-width:54ch}
+.hero p.hd{font-size:15.5px;max-width:54ch;margin-bottom:4px}
 .trust{margin-top:0;padding-top:0;border-top:0}
 /* la cinta */
 .mq{margin:26px 0 24px;display:grid;gap:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -602,7 +600,7 @@ function lst(){if(!$('#lst'))return;const q=S.q.toLowerCase().trim(),vis=D.produ
  $('#lst').innerHTML=`${on||!fe.length?'':`<div class="sh"><h2 class="sec">Destacados</h2><span>Deslizá →</span></div><div class="feat">${fe.map(card).join('')}</div>`}<div class="sh"><h2 class="sec">${S.cat?esc(S.cat):'Catálogo'}</h2>${on?'<button class="btn g s" data-a="clr">Limpiar filtros</button>':`<span>${list.length} ${list.length===1?'producto':'productos'}</span>`}</div>${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty"><b>No encontramos nada con esa búsqueda.</b><p class="m">Probá con otra palabra o pedilo por encargo.</p><div class="row" style="justify-content:center"><button class="btn g s" data-a="clr">Limpiar filtros</button><button class="btn wa s" data-a="chat2">Pedir por encargo</button></div></div>`}`;
  $('#srt').onchange=e=>{S.sort=e.target.value;lst()};reveal()}
 function shop(){const dn=D.products.filter(p=>p.down&&!p.hidden);
- $('#app').innerHTML=`${S.owner&&!waNum()?'<div class="card" style="border-color:#f59e0b;margin-bottom:12px">⚠ Falta cargar tu WhatsApp: Administrar → Ajustes → WhatsApp. Sin eso los clientes no pueden escribirte.</div>':''}<section class="hero"><div class="aur" aria-hidden="true"></div><div class="hin"><div class="lgw"><img src="${D.logo}" alt=""></div><h1>${esc(D.name)}</h1><p class="m hd">${esc(D.desc)}</p><div class="hcta"><button class="btn" data-a="srch">Ver catálogo</button>${D.wa?`<button class="btn wa" data-a="chat">${WAI}Consultar por WhatsApp</button>`:''}</div></div>${marquee()}<div class="hin"><div class="trust"><div><span aria-hidden="true">⚡</span><b>Entrega inmediata</b>Apenas confirmamos tu pago</div><div><span aria-hidden="true">💳</span><b>Pagá como quieras</b>Mercado Pago o transferencia</div><div><span aria-hidden="true">🛠️</span><b>Soporte real</b>Ticket y respuesta por WhatsApp</div></div></div></section>
+ $('#app').innerHTML=`${S.owner&&!waNum()?'<div class="card" style="border-color:#f59e0b;margin-bottom:12px">⚠ Falta cargar tu WhatsApp: Administrar → Ajustes → WhatsApp. Sin eso los clientes no pueden escribirte.</div>':''}<section class="hero"><div class="aur" aria-hidden="true"></div><div class="hin"><div class="lgw"><img src="${D.logo}" alt=""></div><h1>${esc(D.name)}</h1><p class="m hd">${esc(D.desc)}</p></div>${marquee()}<div class="hin"><div class="trust"><div><span aria-hidden="true">⚡</span><b>Entrega inmediata</b>Apenas confirmamos tu pago</div><div><span aria-hidden="true">💳</span><b>Pagá como quieras</b>Mercado Pago o transferencia</div><div><span aria-hidden="true">🛠️</span><b>Soporte real</b>Ticket y respuesta por WhatsApp</div></div></div></section>
  ${dn.length?`<div class="alr" role="status"><div>⚠ <b>Aviso de servicio:</b> ${dn.map(p=>esc(p.name)).join(' · ')} ${dn.length>1?'están':'está'} con inconvenientes. Ya estamos trabajando para solucionarlo.</div><button class="btn g s" data-a="sup" data-i="${dn[0].id}">Pedir soporte</button></div>`:''}
  <div class="qa"><button class="pr" data-a="chat"><span>💬</span>Asistente</button>${hasTrial()?'<button data-a="trial"><span>🎁</span>Probar gratis</button>':''}<button data-a="renew"><span>🔄</span>Renovar</button><button data-a="sup"><span>🛠️</span>Soporte</button>${faqs().length?'<button data-a="faq"><span>❓</span>Preguntas</button>':''}</div>
  ${D.st.notice?`<div class="mq"><span>${esc(D.st.notice)}</span></div>`:''}<div class="search">${IC.search}<input id="q" type="search" placeholder="Buscar productos…" aria-label="Buscar productos" value="${esc(S.q)}"></div><div id="flt"></div><div id="lst"></div>
