@@ -513,6 +513,13 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 @media(max-width:559px){.st2{display:none}.rays{opacity:.4}}
 
 /* ===== intro de apertura ===== */
+.intro.calm .ibg,.intro.calm .iray,.intro.calm .ibloom{animation:none}
+.intro.calm .iray{opacity:.42;transform:translate(-50%,-50%)}
+.intro.calm .ibloom{opacity:.18;transform:translate(-50%,-50%) scale(1)}
+.intro.calm .ilogo img,.intro.calm .iname .n1,.intro.calm .iname .n2,.intro.calm .itag,.intro.calm .ibar,.intro.calm .iskip,.intro.calm .ivox{animation:iFade .5s ease both}
+.intro.calm .iname span{background-position:-70% 0,0 0}
+.intro.calm .ibar i{animation:iBar 1.9s linear both}
+@keyframes iFade{from{opacity:0}to{opacity:1}}
 .intro{position:fixed;inset:0;z-index:999;background:#01060f;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:iIn .35s ease both}
 .intro.off{animation:iOut .6s ease forwards}
 @keyframes iIn{from{opacity:0}to{opacity:1}}
@@ -740,10 +747,12 @@ function speak(){if(vxSaid||!vxOn()||!D.st.voice)return;try{const u=new SpeechSy
  const v=vs.find(x=>/es[-_]AR/i.test(x.lang))||vs.find(x=>/es[-_](MX|US|419)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;
  speechSynthesis.cancel();speechSynthesis.speak(u);vxSaid=true}catch(e){}}
 function intro(){
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!D.st.anim||D.st.intro===false)return;
- try{if(sessionStorage.getItem('mn_intro'))return;sessionStorage.setItem('mn_intro','1')}catch(e){}
+ const force=/[?&]intro=1/.test(location.search);
+ const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches||!D.st.anim;
+ if(!force){if(D.st.intro===false)return;try{if(sessionStorage.getItem('mn_intro'))return;sessionStorage.setItem('mn_intro','1')}catch(e){}}
  const n=String(D.name||'').trim(),w=n.split(/\s+/),a=w.slice(0,Math.max(1,w.length-1)).join(' '),b=w.length>1?w[w.length-1]:'';
  const el=document.createElement('div');el.id='intro';el.className='intro';el.setAttribute('role','presentation');
+ if(calm)el.classList.add('calm');
  el.innerHTML=`<i class="ibg"></i><i class="iray"></i><i class="ibloom"></i><i class="igrn"></i>
   <div class="iwrap"><div class="ilogo"><img src="${D.logo}" alt=""></div>
   <div class="iname"><span class="n1">${esc(a)}</span><span class="n2">${esc(b)}</span></div>
@@ -755,7 +764,7 @@ function intro(){
  const kill=()=>{if(!el.parentNode)return;el.classList.add('off');document.documentElement.style.overflow='';setTimeout(()=>el.remove(),700);try{speechSynthesis.cancel()}catch(e){}};
  el.querySelector('.iskip').onclick=e=>{e.stopPropagation();kill()};
  const vb=el.querySelector('.ivox');vb.onclick=e=>{e.stopPropagation();const on=!vxOn();vxSet(on);vb.textContent=on?'🔊':'🔇';if(on)speak();else try{speechSynthesis.cancel()}catch(x){}};
- const t=setTimeout(kill,5200);el.addEventListener('click',()=>{clearTimeout(t);kill()});
+ const t=setTimeout(kill,calm?2600:5200);el.addEventListener('click',()=>{clearTimeout(t);kill()});
  const go=()=>{speak();document.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go)};
  setTimeout(()=>{speak();if(!vxSaid){document.addEventListener('pointerdown',go,{once:true});document.addEventListener('keydown',go,{once:true})}},700);
  if(speechSynthesis.onvoiceschanged===null)speechSynthesis.onvoiceschanged=()=>{if(!vxSaid)speak()};
