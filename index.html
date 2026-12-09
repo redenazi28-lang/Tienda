@@ -629,11 +629,12 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 
 /* ===== portada con la foto de marca ===== */
 .sl.brand{background:#030c22}
-.hzm{position:absolute;inset:-4%;width:108%;height:108%;background-image:url('img/hero-m.jpg');background-size:cover;background-position:52% 14%;animation:hzoom 24s ease-in-out infinite alternate;will-change:transform}
+.hzm{position:absolute;inset:-4%;width:108%;height:108%;background-image:url('img/hero-m.jpg');background-size:cover;background-position:center 38%;animation:hzoom 24s ease-in-out infinite alternate;will-change:transform}
 @keyframes hzoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-.hscr{position:absolute;inset:0;background:linear-gradient(180deg,#030c22b8 0%,#030c2238 22%,#030c229e 52%,#030c22f7 78%,#030c22 100%)}
+.hscr{position:absolute;inset:0;background:linear-gradient(180deg,#030c2266 0%,#030c2200 26%,#030c2200 48%,#030c22b3 72%,#030c22f2 88%,#030c22 100%)}
 .hgr{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;background-size:140px 140px}
 .sl.brand .hin{align-self:end;padding-bottom:58px}
+.sl.brand h1.anm{display:none}
 .sl.brand .skick{color:#8fc0ff;margin-bottom:6px;white-space:normal;max-width:26ch;margin-left:auto;margin-right:auto;letter-spacing:.17em;font-size:10px;line-height:1.7}
 .bsp .hd{max-width:34ch;margin-top:12px;font-size:clamp(14.5px,3.9vw,18px);line-height:1.55;color:#cfe2fb}
 .sl.on .btxt>*{animation:upfx .7s cubic-bezier(.2,.8,.25,1) both}
@@ -643,10 +644,10 @@ header img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px color-m
 @keyframes upfx{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @media(min-width:760px){
  .hzm{background-image:url('img/hero-d.jpg');background-position:center}
- .hscr{background:linear-gradient(0deg,#030c22f7 0%,#030c22b3 22%,#030c2240 44%,transparent 66%)}
+ .hscr{background:linear-gradient(0deg,#030c22f2 0%,#030c22a6 18%,#030c2233 38%,transparent 56%)}
  .sl.brand .skick{max-width:none;margin-left:0;font-size:11.5px;letter-spacing:.26em}
  .sl.brand .hin{padding-bottom:72px}
- .sl.brand h1.anm{display:none}
+ .sl.brand .skick{max-width:none}
  .sl.brand .hd{margin-left:0;max-width:40ch;font-size:19px}
  .sl.brand .scta{justify-content:flex-start}
  .sl.brand .bsp{text-align:left;display:block}
